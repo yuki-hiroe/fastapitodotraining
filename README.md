@@ -45,26 +45,25 @@ FastAPITodo/
 ### 1. 前提条件
 
 - Python 3.9 以上
-- PostgreSQL
 
 ### 2. リポジトリのクローンと仮想環境
 
 ```bash
 git clone <repository-url>
 cd FastAPITodo
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 ```
 
 ### 3. 依存パッケージのインストール
 
 ```bash
-pip install fastapi uvicorn sqlalchemy psycopg2-binary python-dotenv
+pip install -r requirements.txt
 ```
 
 ### 4. 環境変数の設定
 
-プロジェクトルートに `.env` ファイルを作成します。
+既定では SQLite を使用し、プロジェクトルートに `todos.db` が作成されます。PostgreSQL を使う場合は、PostgreSQL を起動してデータベースを作成し、プロジェクトルートに `.env` ファイルを作成します。
 
 ```env
 DATABASE_URL=postgresql://postgres:@localhost:5432/postgres
@@ -78,7 +77,7 @@ postgresql://ユーザー名:パスワード@ホスト:ポート/データベー
 
 ### 5. データベースの準備
 
-PostgreSQL を起動し、接続先データベースを作成してください。アプリ起動時に `Base.metadata.create_all()` で `todos` テーブルが自動作成されます。
+PostgreSQL を使う場合は、接続先データベースを作成してください。アプリ起動時に `Base.metadata.create_all()` で `todos` テーブルが自動作成されます。
 
 既存テーブルへカラムを追加する場合は、`create_all()` では反映されないため、PgAdmin4 などで手動実行が必要です。
 

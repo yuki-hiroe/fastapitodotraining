@@ -1,10 +1,12 @@
+from __future__ import annotations
+
 from fastapi import FastAPI, Request, Form, Depends, Query
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.exceptions import HTTPException
 from database import SessionLocal, engine, Base
-from typing import Generator
+from typing import Generator, Optional
 from sqlalchemy.orm import Session
 from datetime import date
 import calendar
@@ -34,13 +36,13 @@ def build_calendar_weeks(
     cal_year: int,
     cal_month: int,
     dates_with_todos: set[date],
-    selected_date: date | None = None,
-) -> list[list[dict | None]]:
+    selected_date: Optional[date] = None,
+) -> list[list[Optional[dict]]]:
     today = date.today()
-    weeks: list[list[dict | None]] = []
+    weeks: list[list[Optional[dict]]] = []
 
     for week in calendar.monthcalendar(cal_year, cal_month):
-        week_days: list[dict | None] = []
+        week_days: list[Optional[dict]] = []
         for day in week:
             if day == 0:
                 week_days.append(None)
@@ -79,8 +81,8 @@ def shift_month(cal_year: int, cal_month: int, delta: int) -> tuple[int, int]:
 @app.get("/", response_class=HTMLResponse)
 def read_root(
     request: Request,
-    cal_year: int | None = Query(default=None),
-    cal_month: int | None = Query(default=None, ge=1, le=12),
+    cal_year: Optional[int] = Query(default=None),
+    cal_month: Optional[int] = Query(default=None, ge=1, le=12),
     db: Session = Depends(get_db),
 ) -> HTMLResponse:
     today = date.today()
